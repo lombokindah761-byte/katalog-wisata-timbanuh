@@ -1,10 +1,247 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Katalog Wisata Desa Timbanuh</title><link rel="stylesheet" href="assets/css/style.css"></head><body data-page="home">
-<header class="nav"><a class="brand" href="index.html"><span class="brand-icon">🌿</span><span><small>Katalog Wisata</small>Desa <span class="brand-light">Timbanuh</span></span></a><nav><a href="index.html">Beranda</a><a href="katalog.html">Destinasi Wisata</a><a href="alam.html">Wisata Alam</a><a href="air-terjun.html">Air Terjun</a><a href="kolam.html">Kolam</a><a href="villa.html">Vila & Penginapan</a><a href="galeri.html">Galeri</a><a href="tentang.html">Tentang Desa</a><a href="admin.html" class="nav-cta">Admin</a></nav><button class="menu" id="menuBtn" aria-label="Buka menu">☰</button></header>
-<section class="hero"><div class="hero-content"><span class="eyebrow">PESONA ALAM · BUDAYA · KEHANGATAN DESA</span><h1>Selamat datang di<br><em>Desa <span>Timbanuh</span></em></h1><p>Nikmati keindahan alam, jelajahi budayanya, dan rasakan kehangatan desanya.</p><a class="btn btn-light" href="katalog.html">Jelajahi sekarang <span>→</span></a></div><div class="hero-note"><span>DESA TIMBANUH</span><span>LOMBOK TIMUR · INDONESIA</span></div></section>
-<div class="search-shell"><form id="homeSearch"><span>⌕</span><input id="homeSearchInput" placeholder="Cari destinasi wisata di Desa Timbanuh..." aria-label="Cari wisata"><button type="submit">Cari <span>→</span></button></form></div>
-<section class="section category-section"><div class="categories" id="categories"><a href="katalog.html" class="category"><span>📍</span><b>Destinasi Wisata</b></a><a href="alam.html" class="category"><span>🌲</span><b>Wisata Alam</b></a><a href="katalog.html?kategori=Wisata Budaya" class="category"><span>🏡</span><b>Wisata Budaya</b></a><a href="katalog.html?kategori=Aktivitas Wisata" class="category"><span>🥾</span><b>Aktivitas Wisata</b></a><a href="villa.html" class="category"><span>🏠</span><b>Vila & Penginapan</b></a><a href="galeri.html" class="category"><span>🖼️</span><b>Galeri</b></a><a href="tentang.html" class="category"><span>ℹ️</span><b>Tentang Desa</b></a><a href="tentang.html#kontak" class="category"><span>✉️</span><b>Kontak</b></a></div></section>
-<section class="section featured-section"><div class="section-head"><div><span class="eyebrow">TEMUKAN YANG ISTIMEWA</span><h2>Destinasi Wisata <em>Unggulan</em></h2><p class="muted">Pilihan tempat untuk memulai petualangan Anda.</p></div><a href="katalog.html" class="text-link">Lihat semua →</a></div><div class="cards" id="featured"><div class="empty-state">Menghubungkan katalog...</div></div></section>
-<section class="stay-promo"><div class="stay-copy"><span class="eyebrow">BERISTIRAHAT DI TENGAH ALAM</span><h2>Vila & Penginapan<br>di Desa Timbanuh</h2><p>Nikmati suasana sejuk dan tenang setelah menjelajahi desa.</p><a href="villa.html" class="btn btn-dark">Lihat penginapan →</a></div></section>
-<section class="section"><div class="section-head"><div><span class="eyebrow">SAPTA PESONA</span><h2>Pengalaman yang berkesan</h2></div></div><div class="pesona-grid"><article><span>🌱</span><b>Alam Asri & Sejuk</b><p>Suasana alami yang menenangkan.</p></article><article><span>🛡️</span><b>Aman & Nyaman</b><p>Jelajahi dengan nyaman.</p></article><article><span>📷</span><b>Spot Foto</b><p>Abadikan momen perjalanan.</p></article><article><span>💚</span><b>Masyarakat Ramah</b><p>Rasakan keramahan masyarakat.</p></article></div></section>
-<footer class="site-footer"><div><a class="brand" href="index.html">🌿 Katalog Wisata<br>Desa Timbanuh</a><p>Pesona alam, budaya, dan kehangatan desa.</p></div><div><b>Menu cepat</b><a href="index.html">Beranda</a><a href="katalog.html">Destinasi wisata</a><a href="alam.html">Wisata alam</a><a href="villa.html">Vila & Penginapan</a></div><div><b>Jelajahi</b><a href="galeri.html">Galeri</a><a href="tentang.html">Tentang desa</a><a href="admin.html">Admin</a></div><div><b>Desa Timbanuh</b><p>Kecamatan Pringgasela<br>Lombok Timur, NTB</p></div></footer><div class="copyright">© 2026 Katalog Wisata Desa Timbanuh</div>
-<script type="module" src="assets/js/home.js"></script><script src="assets/js/nav.js"></script><script>document.getElementById('homeSearch')?.addEventListener('submit',e=>{e.preventDefault();const q=document.getElementById('homeSearchInput').value.trim();location.href='katalog.html'+(q?'?q='+encodeURIComponent(q):'')});</script></body></html>
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Katalog Wisata Desa Timbanuh</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="home">
+
+<header class="nav">
+    <a class="brand" href="index.html">
+        <span class="brand-icon">🌿</span>
+        <span>
+            <small>Katalog Wisata</small>
+            Desa <span class="brand-light">Timbanuh</span>
+        </span>
+    </a>
+
+    <nav>
+        <a href="index.html">Beranda</a>
+        <a href="katalog.html">Destinasi Wisata</a>
+        <a href="alam.html">Wisata Alam</a>
+        <a href="air-terjun.html">Air Terjun</a>
+        <a href="kolam.html">Kolam</a>
+        <a href="villa.html">Vila & Penginapan</a>
+        <a href="galeri.html">Galeri</a>
+        <a href="tentang.html">Tentang Desa</a>
+        <a href="admin.html" class="nav-cta">Admin</a>
+    </nav>
+
+    <button class="menu" id="menuBtn" aria-label="Buka menu">☰</button>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <span class="eyebrow">
+            PESONA ALAM · BUDAYA · KEHANGATAN DESA
+        </span>
+
+        <h1>
+            Selamat datang di<br>
+            <em>Desa <span>Timbanuh</span></em>
+        </h1>
+
+        <p>
+            Nikmati keindahan alam, jelajahi budayanya,
+            dan rasakan kehangatan desanya.
+        </p>
+
+        <a class="btn btn-light" href="katalog.html">
+            Jelajahi sekarang <span>→</span>
+        </a>
+    </div>
+
+    <div class="hero-note">
+        <span>DESA TIMBANUH</span>
+        <span>LOMBOK TIMUR · INDONESIA</span>
+    </div>
+</section>
+
+<div class="search-shell">
+    <form id="homeSearch">
+        <span>⌕</span>
+        <input
+            id="homeSearchInput"
+            placeholder="Cari destinasi wisata di Desa Timbanuh..."
+            aria-label="Cari wisata"
+        >
+        <button type="submit">Cari <span>→</span></button>
+    </form>
+</div>
+
+<section class="section category-section">
+    <div class="categories" id="categories">
+
+        <a href="katalog.html" class="category">
+            <span>📍</span>
+            <b>Destinasi Wisata</b>
+        </a>
+
+        <a href="alam.html" class="category">
+            <span>🌲</span>
+            <b>Wisata Alam</b>
+        </a>
+
+        <a href="katalog.html?kategori=Wisata Budaya" class="category">
+            <span>🏡</span>
+            <b>Wisata Budaya</b>
+        </a>
+
+        <a href="katalog.html?kategori=Aktivitas Wisata" class="category">
+            <span>🥾</span>
+            <b>Aktivitas Wisata</b>
+        </a>
+
+        <a href="villa.html" class="category">
+            <span>🏠</span>
+            <b>Vila & Penginapan</b>
+        </a>
+
+        <a href="galeri.html" class="category">
+            <span>🖼️</span>
+            <b>Galeri</b>
+        </a>
+
+        <a href="tentang.html" class="category">
+            <span>ℹ️</span>
+            <b>Tentang Desa</b>
+        </a>
+
+        <a href="tentang.html#kontak" class="category">
+            <span>✉️</span>
+            <b>Kontak</b>
+        </a>
+
+    </div>
+</section>
+
+<section class="section featured-section">
+    <div class="section-head">
+        <div>
+            <span class="eyebrow">TEMUKAN YANG ISTIMEWA</span>
+            <h2>Destinasi Wisata <em>Unggulan</em></h2>
+            <p class="muted">
+                Pilihan tempat untuk memulai petualangan Anda.
+            </p>
+        </div>
+
+        <a href="katalog.html" class="text-link">Lihat semua →</a>
+    </div>
+
+    <div class="cards" id="featured">
+        <div class="empty-state">Menghubungkan katalog...</div>
+    </div>
+</section>
+
+<section class="stay-promo">
+    <div class="stay-copy">
+        <span class="eyebrow">BERISTIRAHAT DI TENGAH ALAM</span>
+
+        <h2>
+            Vila & Penginapan<br>
+            di Desa Timbanuh
+        </h2>
+
+        <p>
+            Nikmati suasana sejuk dan tenang
+            setelah menjelajahi desa.
+        </p>
+
+        <a href="villa.html" class="btn btn-dark">
+            Lihat penginapan →
+        </a>
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-head">
+        <div>
+            <span class="eyebrow">SAPTA PESONA</span>
+            <h2>Pengalaman yang berkesan</h2>
+        </div>
+    </div>
+
+    <div class="pesona-grid">
+        <article>
+            <span>🌱</span>
+            <b>Alam Asri & Sejuk</b>
+            <p>Suasana alami yang menenangkan.</p>
+        </article>
+
+        <article>
+            <span>🛡️</span>
+            <b>Aman & Nyaman</b>
+            <p>Jelajahi dengan nyaman.</p>
+        </article>
+
+        <article>
+            <span>📷</span>
+            <b>Spot Foto</b>
+            <p>Abadikan momen perjalanan.</p>
+        </article>
+
+        <article>
+            <span>💚</span>
+            <b>Masyarakat Ramah</b>
+            <p>Rasakan keramahan masyarakat.</p>
+        </article>
+    </div>
+</section>
+
+<footer class="site-footer">
+    <div>
+        <a class="brand" href="index.html">
+            🌿 Katalog Wisata<br>
+            Desa Timbanuh
+        </a>
+
+        <p>Pesona alam, budaya, dan kehangatan desa.</p>
+    </div>
+
+    <div>
+        <b>Menu cepat</b>
+        <a href="index.html">Beranda</a>
+        <a href="katalog.html">Destinasi wisata</a>
+        <a href="alam.html">Wisata alam</a>
+        <a href="villa.html">Vila & Penginapan</a>
+    </div>
+
+    <div>
+        <b>Jelajahi</b>
+        <a href="galeri.html">Galeri</a>
+        <a href="tentang.html">Tentang desa</a>
+        <a href="admin.html">Admin</a>
+    </div>
+
+    <div>
+        <b>Desa Timbanuh</b>
+        <p>
+            Kecamatan Pringgasela<br>
+            Lombok Timur, NTB
+        </p>
+    </div>
+</footer>
+
+<div class="copyright">
+    © 2026 Katalog Wisata Desa Timbanuh
+</div>
+
+<script type="module" src="home.js"></script>
+<script src="nav.js"></script>
+
+<script>
+document.getElementById('homeSearch')?.addEventListener('submit', e => {
+    e.preventDefault();
+
+    const q = document.getElementById('homeSearchInput').value.trim();
+
+    location.href = 'katalog.html' + (q ? '?q=' + encodeURIComponent(q) : '');
+});
+</script>
+
+</body>
+</html>
+```
