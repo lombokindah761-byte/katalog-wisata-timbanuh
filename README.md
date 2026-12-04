@@ -53,3 +53,20 @@ Gambar banner/hero akan otomatis memakai gambar tersebut. Anda juga dapat mengub
 
 ### Menu halaman kategori
 Halaman kategori menggunakan data Supabase yang sama, hanya menampilkan kategori terpilih. Galeri menampilkan foto dari destinasi yang sudah tersimpan.
+
+
+## Pembaruan navigasi, foto, dan detail destinasi
+
+- Navigasi publik sekarang berisi Destinasi Wisata (submenu Camp Area dan Air Terjun), Galeri, dan Kontak.
+- Halaman detail menampilkan foto destinasi, galeri foto tambahan, deskripsi, fasilitas, harga, jam operasional, lokasi, dan tautan Google Maps.
+- Untuk mengunggah beberapa foto, admin dapat memilih beberapa file gambar pada form destinasi (maksimal 5 MB per foto).
+- Kolom `gallery_urls` ditambahkan dengan migrasi aman (`ADD COLUMN IF NOT EXISTS`) pada `supabase/schema.sql`.
+
+Jika database Supabase lama sudah berjalan, buka SQL Editor dan jalankan baris berikut satu kali:
+
+```sql
+alter table public.destinations
+add column if not exists gallery_urls jsonb not null default '[]'::jsonb;
+```
+
+Setelah itu, file website dapat diperbarui di repository GitHub yang sama. Jangan mengganti `assets/js/config.js` karena file tersebut berisi konfigurasi koneksi Supabase milik project Anda.
