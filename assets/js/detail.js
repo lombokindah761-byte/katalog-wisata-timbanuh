@@ -45,7 +45,7 @@ if (!supabase) {
       <a class="text-link" href="katalog.html">← Kembali ke destinasi</a>
       <div class="detail-layout">
         <section class="detail-main">
-          <div class="detail-gallery">
+          <section class="detail-photo-section"><h2>Foto Destinasi & Fasilitas</h2><div class="detail-gallery">
             <a class="detail-photo-main" href="${safeUrl(photos[0])}" target="_blank" rel="noopener">
               <img src="${safeUrl(photos[0])}" alt="Foto ${esc(d.name)}" loading="eager">
             </a>
@@ -53,7 +53,7 @@ if (!supabase) {
               <a href="${safeUrl(photo)}" target="_blank" rel="noopener">
                 <img src="${safeUrl(photo)}" alt="Foto ${esc(d.name)} ${index + 2}" loading="lazy">
               </a>`).join('')}</div>` : ''}
-          </div>
+          </div></section>
           <div class="detail-heading">
             <span class="card-meta">${esc(d.category)}</span>
             <h1 class="detail-title">${esc(d.name)}</h1>
