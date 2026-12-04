@@ -7,13 +7,13 @@ create table if not exists public.destinations (
  facilities text,
  price numeric,
  hours text,
- latitude double precision,
- longitude double precision,
+ maps_url text,
  whatsapp text,
  image_url text,
  featured boolean not null default false,
  created_at timestamptz not null default now()
 );
+alter table public.destinations add column if not exists maps_url text;
 alter table public.destinations add column if not exists gallery_urls jsonb not null default '[]'::jsonb;
 alter table public.destinations enable row level security;
 drop policy if exists "Public can view destinations" on public.destinations;

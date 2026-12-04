@@ -27,8 +27,8 @@ if (!supabase) {
   if (error || !d) {
     root.innerHTML = '<div class="empty-state">Destinasi tidak ditemukan. <a href="katalog.html">Kembali ke katalog</a></div>';
   } else {
-    const map = d.latitude && d.longitude
-      ? `https://www.google.com/maps?q=${encodeURIComponent(`${d.latitude},${d.longitude}`)}`
+    const map = d.maps_url && /^https?:\/\//i.test(d.maps_url)
+      ? d.maps_url
       : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.location || 'Desa Timbanuh, Lombok Timur')}`;
 
     const wa = d.whatsapp ? `https://wa.me/${String(d.whatsapp).replace(/\D/g, '')}` : null;

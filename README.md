@@ -70,3 +70,7 @@ add column if not exists gallery_urls jsonb not null default '[]'::jsonb;
 ```
 
 Setelah itu, file website dapat diperbarui di repository GitHub yang sama. Jangan mengganti `assets/js/config.js` karena file tersebut berisi konfigurasi koneksi Supabase milik project Anda.
+
+
+### Lokasi Google Maps dengan link
+Pada dashboard admin, tempel link Google Maps di kolom **Link Google Maps**. Cara mendapatkannya: buka Google Maps, pilih lokasi destinasi, tekan **Bagikan**, lalu **Salin link**. Jalankan ulang `supabase/schema.sql` pada SQL Editor agar kolom `maps_url` tersedia. Kolom latitude/longitude tidak lagi digunakan oleh aplikasi; kolom lama di database yang sudah ada boleh tetap tersimpan.

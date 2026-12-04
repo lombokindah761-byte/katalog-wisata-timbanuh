@@ -27,8 +27,7 @@ const descriptionInput = document.getElementById('description');
 const priceInput = document.getElementById('price');
 const hoursInput = document.getElementById('hours');
 const facilitiesInput = document.getElementById('facilities');
-const latInput = document.getElementById('lat');
-const lngInput = document.getElementById('lng');
+const mapsUrlInput = document.getElementById('mapsUrl');
 const waInput = document.getElementById('wa');
 const photoInput = document.getElementById('photo');
 
@@ -205,8 +204,7 @@ function edit(destination) {
     priceInput.value = destination.price ?? '';
     hoursInput.value = destination.hours || '';
     facilitiesInput.value = destination.facilities || '';
-    latInput.value = destination.latitude ?? '';
-    lngInput.value = destination.longitude ?? '';
+    mapsUrlInput.value = destination.maps_url || '';
     waInput.value = destination.whatsapp || '';
 
     cancelButton.hidden = false;
@@ -238,6 +236,14 @@ form.onsubmit = async event => {
     formMsg.textContent = 'Menyimpan...';
 
     try {
+        const pastedMap = mapsUrlInput.value.trim();
+        if (pastedMap) {
+            let parsedMap;
+            try { parsedMap = new URL(pastedMap); } catch { throw new Error('Link Google Maps tidak valid. Tempel link lengkap dari tombol Bagikan.'); }
+            if (!['https:', 'http:'].includes(parsedMap.protocol) || !/(google\.[^/]+\/maps|maps\.app\.goo\.gl|goo\.gl\/maps)/i.test(parsedMap.hostname + parsedMap.pathname)) {
+                throw new Error('Masukkan link Google Maps yang disalin dari fitur Bagikan.');
+            }
+        }
         let image_url = null;
         const files = Array.from(photoInput.files || []);
         const uploadedUrls = [];
@@ -289,12 +295,7 @@ form.onsubmit = async event => {
                 : null,
             hours: hoursInput.value.trim(),
             facilities: facilitiesInput.value.trim(),
-            latitude: latInput.value
-                ? Number(latInput.value)
-                : null,
-            longitude: lngInput.value
-                ? Number(lngInput.value)
-                : null,
+            maps_url: mapsUrlInput.value.trim() || null,
             whatsapp: waInput.value.trim() || null
         };
 
