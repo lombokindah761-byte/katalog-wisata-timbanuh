@@ -44,6 +44,11 @@ if (!supabase) {
       .map(item => item.trim())
       .filter(Boolean);
 
+    const norm = text => String(text || '').trim().toLowerCase();
+    const facilityCards = facilityPhotos;
+    const photoNames = new Set(facilityCards.map(p => norm(p.label)).filter(Boolean));
+    const chipFacilities = facilities.filter(item => !photoNames.has(norm(item)));
+
     root.innerHTML = `
       <a class="text-link" href="katalog.html">← Kembali ke destinasi</a>
       <div class="detail-layout">
@@ -68,18 +73,16 @@ if (!supabase) {
           </section>
           <section class="detail-content-block">
             <h2>Fasilitas</h2>
-            ${facilities.length
-              ? `<div class="facility-list">${facilities.map(item => `<span class="facility-chip">✓ ${esc(item)}</span>`).join('')}</div>`
-              : '<p class="muted">Informasi fasilitas belum tersedia.</p>'}
-          </section>
-          ${facilityPhotos.length ? `<section class="detail-content-block">
-            <h2>Foto Fasilitas</h2>
-            <div class="facility-photos">${facilityPhotos.map((p, index) => `
-              <a class="facility-photo" href="${safeUrl(p.url)}" target="_blank" rel="noopener">
+            ${facilityCards.length ? `<div class="facility-cards">${facilityCards.map((p, index) => `
+              <a class="facility-card" href="${safeUrl(p.url)}" target="_blank" rel="noopener">
                 <img src="${safeUrl(p.url)}" alt="${esc(p.label || 'Fasilitas ' + (index + 1))} di ${esc(d.name)}" loading="lazy">
                 <span>${esc(p.label || 'Fasilitas')}</span>
-              </a>`).join('')}</div>
-          </section>` : ''}
+              </a>`).join('')}</div>` : ''}
+            ${chipFacilities.length
+              ? `${facilityCards.length ? '<h3 class="facility-sub">Fasilitas lainnya</h3>' : ''}<div class="facility-list">${chipFacilities.map(item => `<span class="facility-chip">✓ ${esc(item)}</span>`).join('')}</div>`
+              : ''}
+            ${!facilityCards.length && !chipFacilities.length ? '<p class="muted">Informasi fasilitas belum tersedia.</p>' : ''}
+          </section>
         </section>
         <aside class="detail-panel">
           <span class="eyebrow">INFORMASI WISATA</span>

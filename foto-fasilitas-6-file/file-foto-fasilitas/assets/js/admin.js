@@ -199,6 +199,12 @@ function safe(value = '') {
 // FOTO FASILITAS
 // ===============================
 const MAX_FACILITY_PHOTOS = 12;
+const facilityNamesList = document.getElementById('facilityNames');
+function updateFacilityNames() {
+    const names = String(facilitiesInput.value || '').split(/[,;\n]/).map(x => x.trim()).filter(Boolean);
+    facilityNamesList.innerHTML = names.map(n => `<option value="${safe(n)}">`).join('');
+}
+facilitiesInput.addEventListener('input', updateFacilityNames);
 let facilityPhotos = [];
 let facilityChanged = false;
 
@@ -206,7 +212,7 @@ function renderFacilityExisting() {
     facilityExisting.innerHTML = facilityPhotos.map((p, i) => `
         <div class="fp-row">
             <img src="${safe(p.url)}" alt="">
-            <input data-fp-label="${i}" value="${safe(p.label || '')}" placeholder="Nama fasilitas" maxlength="60" aria-label="Nama fasilitas">
+            <input data-fp-label="${i}" value="${safe(p.label || '')}" list="facilityNames" placeholder="Nama fasilitas" maxlength="60" aria-label="Nama fasilitas">
             <button type="button" class="btn btn-outline" data-fp-del="${i}">Hapus</button>
         </div>`).join('');
 
@@ -238,7 +244,7 @@ facilityFilesInput.onchange = () => {
     facilityNew.innerHTML = files.map((file, i) => `
         <div class="fp-row">
             <img src="${URL.createObjectURL(file)}" alt="">
-            <input data-fp-new="${i}" placeholder="Nama fasilitas (mis. Toilet)" maxlength="60" aria-label="Nama fasilitas untuk ${safe(file.name)}">
+            <input data-fp-new="${i}" list="facilityNames" placeholder="Nama fasilitas (mis. Toilet)" maxlength="60" aria-label="Nama fasilitas untuk ${safe(file.name)}">
         </div>`).join('');
 };
 
@@ -280,6 +286,7 @@ function edit(destination) {
         .filter(p => p && /^https?:\/\//i.test(p.url || ''))
         .map(p => ({ url: p.url, label: p.label || '' }));
     renderFacilityExisting();
+    updateFacilityNames();
 
     cancelButton.hidden = false;
     saveButton.textContent = 'Update destinasi';
