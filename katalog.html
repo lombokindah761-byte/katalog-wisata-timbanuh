@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Katalog — Timbanuh Wisata</title><link rel="stylesheet" href="assets/css/style.css"></head><body data-page="katalog"><header class="nav">
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Destinasi — Wisata Timbanuh</title><link rel="stylesheet" href="assets/css/style.css"><link rel="stylesheet" href="assets/css/katalog.css"></head><body data-page="katalog"><header class="nav">
 <a class="brand" href="index.html"><span class="brand-icon">🌿</span><span><small>Katalog Wisata</small>Desa <span class="brand-light">Timbanuh</span></span></a>
 <nav class="main-nav" aria-label="Navigasi utama">
   <div class="nav-dropdown">
@@ -13,4 +13,17 @@
   <a href="admin.html" class="nav-cta">Login Admin</a>
 </nav>
 <button class="menu" id="menuBtn" aria-label="Buka menu" aria-expanded="false">☰</button>
-</header><section class="page-banner"><span class="eyebrow">TEMUKAN DESTINASI</span><h1>Semua tempat,<br><em>satu perjalanan.</em></h1><p>Jelajahi pilihan wisata di Desa Timbanuh.</p></section><main class="section"><div class="filterbar"><input id="search" placeholder="Cari nama atau lokasi wisata..."><select id="category"><option value="">Semua destinasi</option><option>Camp Area</option><option>Air Terjun</option></select></div><div id="catalog" class="cards"><div class="empty-state">Memuat katalog...</div></div></main><footer><a class="brand" href="index.html">✦ Timbanuh Wisata</a><span>Menjelajahi keindahan Desa Timbanuh.</span><a href="admin.html">Kelola katalog ↗</a></footer><script type="module" src="assets/js/catalog.js"></script><script src="assets/js/nav.js"></script></body></html>
+</header><main class="kt">
+<section class="kt-banner" aria-label="Banner desa"><h1>Camp Area dan Air Terjun<br>di Desa Timbanuh</h1></section>
+<div class="kt-search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Cari camp area atau air terjun" aria-label="Cari camp area atau air terjun"></div>
+<div class="kt-chips" id="chips" role="group" aria-label="Kategori">
+<button type="button" class="kt-chip is-active" data-group="semua" aria-pressed="true">Semua</button>
+<button type="button" class="kt-chip" data-group="camp" aria-pressed="false">Camp Area</button>
+<button type="button" class="kt-chip" data-group="air" aria-pressed="false">Air Terjun</button>
+</div>
+<div id="status" class="kt-status" role="status">Memuat katalog...</div>
+<section class="kt-section" id="sec-camp" hidden><h2>Camp Area</h2><div class="kt-grid" id="grid-camp"></div></section>
+<section class="kt-section" id="sec-air" hidden><h2>Air Terjun</h2><div class="kt-grid" id="grid-air"></div></section>
+</main>
+<footer class="site-footer kt-footer"><a class="kt-footer-brand" href="index.html">🌿 Wisata Timbanuh</a><div class="kt-footer-links"><a href="index.html#kontak">Kontak desa</a><a href="index.html#kontak">Pokdarwis</a><a href="index.html#kontak">Media sosial</a></div><a href="admin.html">Kelola katalog</a></footer>
+<script type="module" src="assets/js/katalog.js"></script><script src="assets/js/nav.js"></script></body></html>
