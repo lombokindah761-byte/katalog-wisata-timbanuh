@@ -30,6 +30,9 @@ const facilitiesInput = document.getElementById('facilities');
 const mapsUrlInput = document.getElementById('mapsUrl');
 const waInput = document.getElementById('wa');
 const photoInput = document.getElementById('photo');
+const facilityFilesInput = document.getElementById('facilityFiles');
+const facilityExisting = document.getElementById('facilityExisting');
+const facilityNew = document.getElementById('facilityNew');
 
 const cancelButton = document.getElementById('cancel');
 const saveButton = document.getElementById('save');
@@ -191,6 +194,77 @@ function safe(value = '') {
     }[character]));
 }
 
+
+// ===============================
+// FOTO FASILITAS
+// ===============================
+const MAX_FACILITY_PHOTOS = 12;
+const facilityNamesList = document.getElementById('facilityNames');
+function updateFacilityNames() {
+    const names = String(facilitiesInput.value || '').split(/[,;\n]/).map(x => x.trim()).filter(Boolean);
+    facilityNamesList.innerHTML = names.map(n => `<option value="${safe(n)}">`).join('');
+}
+facilitiesInput.addEventListener('input', updateFacilityNames);
+let facilityPhotos = [];
+let facilityChanged = false;
+
+function renderFacilityExisting() {
+    facilityExisting.innerHTML = facilityPhotos.map((p, i) => `
+        <div class="fp-row">
+            <img src="${safe(p.url)}" alt="">
+            <input data-fp-label="${i}" value="${safe(p.label || '')}" list="facilityNames" placeholder="Nama fasilitas" maxlength="60" aria-label="Nama fasilitas">
+            <button type="button" class="btn btn-outline" data-fp-del="${i}">Hapus</button>
+        </div>`).join('');
+
+    facilityExisting.querySelectorAll('[data-fp-label]').forEach(input => {
+        input.oninput = () => {
+            facilityPhotos[Number(input.dataset.fpLabel)].label = input.value;
+            facilityChanged = true;
+        };
+    });
+    facilityExisting.querySelectorAll('[data-fp-del]').forEach(button => {
+        button.onclick = () => {
+            facilityPhotos.splice(Number(button.dataset.fpDel), 1);
+            facilityChanged = true;
+            renderFacilityExisting();
+        };
+    });
+}
+
+function resetFacility() {
+    facilityPhotos = [];
+    facilityChanged = false;
+    facilityExisting.innerHTML = '';
+    facilityNew.innerHTML = '';
+    facilityFilesInput.value = '';
+}
+
+facilityFilesInput.onchange = () => {
+    const files = Array.from(facilityFilesInput.files || []);
+    facilityNew.innerHTML = files.map((file, i) => `
+        <div class="fp-row">
+            <img src="${URL.createObjectURL(file)}" alt="">
+            <input data-fp-new="${i}" list="facilityNames" placeholder="Nama fasilitas (mis. Toilet)" maxlength="60" aria-label="Nama fasilitas untuk ${safe(file.name)}">
+        </div>`).join('');
+};
+
+async function uploadFile(file, folder = '') {
+    if (file.size > 5 * 1024 * 1024) {
+        throw new Error(`Foto "${file.name}" melebihi 5 MB.`);
+    }
+    if (!file.type.startsWith('image/')) {
+        throw new Error(`File "${file.name}" bukan gambar.`);
+    }
+    const ext = ((file.name.split('.').pop() || 'jpg').toLowerCase()).replace(/[^a-z0-9]/g, '') || 'jpg';
+    const path = `${folder}${crypto.randomUUID()}.${ext}`;
+    const { error: uploadError } = await supabase.storage
+        .from(STORAGE_BUCKET)
+        .upload(path, file, { upsert: false, contentType: file.type });
+    if (uploadError) throw uploadError;
+    const { data } = supabase.storage.from(STORAGE_BUCKET).getPublicUrl(path);
+    return data.publicUrl;
+}
+
 // ===============================
 // EDIT DESTINASI
 // ===============================
@@ -206,6 +280,13 @@ function edit(destination) {
     facilitiesInput.value = destination.facilities || '';
     mapsUrlInput.value = destination.maps_url || '';
     waInput.value = destination.whatsapp || '';
+
+    resetFacility();
+    facilityPhotos = (Array.isArray(destination.facility_photos) ? destination.facility_photos : [])
+        .filter(p => p && /^https?:\/\//i.test(p.url || ''))
+        .map(p => ({ url: p.url, label: p.label || '' }));
+    renderFacilityExisting();
+    updateFacilityNames();
 
     cancelButton.hidden = false;
     saveButton.textContent = 'Update destinasi';
@@ -224,6 +305,7 @@ cancelButton.onclick = () => {
     cancelButton.hidden = true;
     saveButton.textContent = 'Simpan destinasi';
     formMsg.textContent = '';
+    resetFacility();
 };
 
 // ===============================
@@ -283,6 +365,20 @@ form.onsubmit = async event => {
         if (uploadedUrls.length) image_url = uploadedUrls[0];
 
         // ===============================
+        // UPLOAD FOTO FASILITAS
+        // ===============================
+        const facilityFiles = Array.from(facilityFilesInput.files || []);
+        if (facilityPhotos.length + facilityFiles.length > MAX_FACILITY_PHOTOS) {
+            throw new Error(`Maksimal ${MAX_FACILITY_PHOTOS} foto fasilitas per destinasi.`);
+        }
+        const newFacility = [];
+        for (const [i, file] of facilityFiles.entries()) {
+            const url = await uploadFile(file, 'fasilitas/');
+            const label = (facilityNew.querySelector(`[data-fp-new="${i}"]`)?.value || '').trim();
+            newFacility.push({ url, label });
+        }
+
+        // ===============================
         // DATA DESTINASI
         // ===============================
         const record = {
@@ -298,6 +394,11 @@ form.onsubmit = async event => {
             maps_url: mapsUrlInput.value.trim() || null,
             whatsapp: waInput.value.trim() || null
         };
+
+        if (facilityChanged || newFacility.length) {
+            record.facility_photos = [...facilityPhotos, ...newFacility]
+                .map(p => ({ url: p.url, label: (p.label || '').trim() }));
+        }
 
         if (image_url) {
             record.image_url = image_url;
@@ -325,6 +426,7 @@ form.onsubmit = async event => {
         formMsg.textContent = 'Berhasil menyimpan data destinasi.';
 
         form.reset();
+        resetFacility();
         editId.value = '';
         cancelButton.hidden = true;
         saveButton.textContent = 'Simpan destinasi';

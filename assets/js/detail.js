@@ -36,16 +36,24 @@ if (!supabase) {
     const photos = [...new Set([d.image_url, ...gallery].filter(Boolean))];
     if (!photos.length) photos.push(fallback);
 
+    const facilityPhotos = (Array.isArray(d.facility_photos) ? d.facility_photos : [])
+      .filter(p => p && typeof p.url === 'string' && /^https?:\/\//i.test(p.url));
+
     const facilities = String(d.facilities || '')
       .split(/[,;\n]/)
       .map(item => item.trim())
       .filter(Boolean);
 
+    const norm = text => String(text || '').trim().toLowerCase();
+    const facilityCards = facilityPhotos;
+    const photoNames = new Set(facilityCards.map(p => norm(p.label)).filter(Boolean));
+    const chipFacilities = facilities.filter(item => !photoNames.has(norm(item)));
+
     root.innerHTML = `
       <a class="text-link" href="katalog.html">← Kembali ke destinasi</a>
       <div class="detail-layout">
         <section class="detail-main">
-          <section class="detail-photo-section"><h2>Foto Destinasi & Fasilitas</h2><div class="detail-gallery">
+          <section class="detail-photo-section"><h2>Foto Destinasi</h2><div class="detail-gallery">
             <a class="detail-photo-main" href="${safeUrl(photos[0])}" target="_blank" rel="noopener">
               <img src="${safeUrl(photos[0])}" alt="Foto ${esc(d.name)}" loading="eager">
             </a>
@@ -65,9 +73,15 @@ if (!supabase) {
           </section>
           <section class="detail-content-block">
             <h2>Fasilitas</h2>
-            ${facilities.length
-              ? `<div class="facility-list">${facilities.map(item => `<span class="facility-chip">✓ ${esc(item)}</span>`).join('')}</div>`
-              : '<p class="muted">Informasi fasilitas belum tersedia.</p>'}
+            ${facilityCards.length ? `<div class="facility-cards">${facilityCards.map((p, index) => `
+              <a class="facility-card" href="${safeUrl(p.url)}" target="_blank" rel="noopener">
+                <img src="${safeUrl(p.url)}" alt="${esc(p.label || 'Fasilitas ' + (index + 1))} di ${esc(d.name)}" loading="lazy">
+                <span>${esc(p.label || 'Fasilitas')}</span>
+              </a>`).join('')}</div>` : ''}
+            ${chipFacilities.length
+              ? `${facilityCards.length ? '<h3 class="facility-sub">Fasilitas lainnya</h3>' : ''}<div class="facility-list">${chipFacilities.map(item => `<span class="facility-chip">✓ ${esc(item)}</span>`).join('')}</div>`
+              : ''}
+            ${!facilityCards.length && !chipFacilities.length ? '<p class="muted">Informasi fasilitas belum tersedia.</p>' : ''}
           </section>
         </section>
         <aside class="detail-panel">
